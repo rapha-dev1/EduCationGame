@@ -4,12 +4,12 @@ from sys import exit
 
 pygame.init()
 
-# CONFIGURAÇÕES INICIAIS
+# start configs
 LARGURA = 1280
 ALTURA = 720
 PRETO = (0, 0, 0)
 
-# Caminhos de imagem
+# caminho de imagem
 BG = os.path.join('assets', 'imgs', 'background', 'bg.png')
 ESTANTES = {
     "vertical": os.path.join('assets', 'imgs', 'barreiras', 'estante-vertical.png'),
@@ -19,10 +19,10 @@ ESTANTES = {
     "lateral": os.path.join('assets', 'imgs', 'barreiras', 'estante-lateral.png')
 }
 
-# Caminho da raiz
+# caminho raiz
 CAMINHO_BASE = os.path.dirname(os.path.abspath(__file__))
 
-# Sprites do Edu
+# sprites-edu
 EDU_SPRITES = [
     os.path.join('assets','imgs', 'sprites-edu', 'sprite-1-edu-front.png'),     # 0
     os.path.join('assets','imgs', 'sprites-edu', 'sprite-2-edu-back.png'),      # 1
@@ -59,8 +59,7 @@ class Edu(pygame.sprite.Sprite):
             "right": [pygame.image.load(os.path.join(CAMINHO_BASE, EDU_SPRITES[i])).convert_alpha() for i in [3, 10, 11]]
         }
 
-        # Diminuído de (64, 76) para (50, 60)
-        self.tamanho = (50, 60)
+        self.tamanho = (30, 36)
         self.image = pygame.transform.scale(self.sprites["front"][0], self.tamanho)
         self.rect = self.image.get_rect(center=(pos_x, pos_y))
         self.mask = pygame.mask.from_surface(self.image)
@@ -85,15 +84,15 @@ class Estante(pygame.sprite.Sprite):
         imagem_original = pygame.image.load(os.path.join(CAMINHO_BASE, ESTANTES[tipo])).convert_alpha()
 
         if tipo == "vertical":
-            self.image = pygame.transform.scale(imagem_original, (90, 168))
+            self.image = pygame.transform.scale(imagem_original, (68, 126))
         elif tipo == "retangulo":
-            self.image = pygame.transform.scale(imagem_original, (216, 168))
+            self.image = pygame.transform.scale(imagem_original, (162, 126))
         elif tipo == "retangulo_curto":
-            self.image = pygame.transform.scale(imagem_original, (180, 216))
+            self.image = pygame.transform.scale(imagem_original, (135, 162))
         elif tipo == "em_l":
-            self.image = pygame.transform.scale(imagem_original, (180, 231))
+            self.image = pygame.transform.scale(imagem_original, (135, 173))
         elif tipo == "lateral":
-            self.image = pygame.transform.scale(imagem_original, (90, 168))
+            self.image = pygame.transform.scale(imagem_original, (68, 126))
         else:
             self.image = imagem_original
 
@@ -104,39 +103,49 @@ class BlocoMaze(pygame.sprite.Sprite):
     def __init__(self, pos_x, pos_y, tamanho=40):
         super().__init__()
         self.image = pygame.Surface((tamanho, tamanho))
-        self.image.fill((100, 100, 100))
+        self.image.fill((139, 69, 19))
         self.rect = self.image.get_rect(topleft=(pos_x, pos_y))
         self.mask = pygame.mask.from_surface(self.image)
 
-# Grupos
+# grupo de estantes
 grupo_estantes = pygame.sprite.Group()
 grupo_maze = pygame.sprite.Group()
 grupo_edu = pygame.sprite.Group()
 
-# Estantes do topo
-grupo_estantes.add(Estante("retangulo", 0, 110))
+# estantes do topo
+grupo_estantes.add(Estante("retangulo", 60, 110))
 grupo_estantes.add(Estante("retangulo", 500, 110))
 grupo_estantes.add(Estante("retangulo", 750, 110))
 grupo_estantes.add(Estante("vertical", 1030, 110))
 
-# Maze simples
+# maze
 maze_layout = [
-    "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
-    "X       X     X          X     X",
-    "X       X     X          X     X",
-    "X XXXXX X XXX X XXXX XXXXXX X  X",
-    "X     X X   X X    X X      X  X",
-    "XXXXX X XXX X XX   X XXXXXX X  X",
-    "X     X       XX   X           X",
-    "X     X       XX   X           X",
-    "X XXXXXXXXXXXXXX   XXXXXXXXX   X",
-    "X                              X",
-    "X                              X",
-    "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "X     X           X           X           X           X       XX",
+    "X     X           X           X           X           X       XX",
+    "X     X   XXXXX   X   XXXXX   X   XXXXX   X   XXXXX   X   X   XX",
+    "X                 X           X           X           X       XX",
+    "X                 X           X           X           X       XX",
+    "X   XXXXXXX   XXXXX   XXXXX   X   XXXXX   X   XXXXX   XXXXX   XX",
+    "X   X                   X     X       X   X       X           XX",
+    "X   X                   X     X       X   X       X           XX",
+    "X   X      XX   XXXXX   X     XXXXX   X   XXXXX   X      XX   XX",
+    "X   X       X   XXXXX   X     XXXXX   X   XXXXX   X       X   XX",
+    "X   XXXXX   X   XXXXX   X   XXXXXXX   X   XXXXX   XXXXX   X   XX",
+    "X           X       X           X     X       X           X   XX",
+    "X           X       X           X     X       X           X   XX",
+    "X   XXXXX   XXXXX   XXXXX   XXXXX     XXXXX   XXXXX   XXXXX   XX",
+    "X       X       X       X       X     X               X       XX",
+    "X       X       X       X       X     X               X       XX",
+    "X   XXXXX   XXXXX   XXXXX   XXXXX     XXXXX   XXXXX   X   X   XX",
+    "X                   X                   X       X     X       XX",
+    "X                   X                   X       X     X       XX",
+    "X   XXXXXXXXXXXXX   XXXXXXXXX   XXXXXXXXX   XXXXXXXXXXXXX   XXXX",
+    "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
 ]
 
-tamanho_bloco = 40
-offset_y = 290  # Ajustado para descer a maze
+tamanho_bloco = 20 
+offset_y = 290  # descer a maze
 for i, linha in enumerate(maze_layout):
     for j, caractere in enumerate(linha):
         if caractere == "X":
@@ -144,14 +153,14 @@ for i, linha in enumerate(maze_layout):
             y = offset_y + i * tamanho_bloco
             grupo_maze.add(BlocoMaze(x, y, tamanho_bloco))
 
-# Personagem
+# personagem
 personagem = Edu(LARGURA // 2, ALTURA // 2)
 grupo_edu.add(personagem)
 
-# Fundo
+# fundo
 background = pygame.image.load(os.path.join(CAMINHO_BASE, BG)).convert()
 
-# Loop principal
+# main loop
 while True:
     teclas = pygame.key.get_pressed()
     velocidade_base = personagem.velocidade_corrida if teclas[pygame.K_LSHIFT] or teclas[pygame.K_RSHIFT] else personagem.velocidade_normal
@@ -167,16 +176,16 @@ while True:
             pygame.quit()
             exit()
 
-    # Colisões
+    # movimento e colisão com deslizamento
     personagem.rect.x += personagem.vel_x
-    if any(personagem.mask.overlap(e.mask, (e.rect.x - personagem.rect.x, e.rect.y - personagem.rect.y)) for e in grupo_estantes.sprites() + grupo_maze.sprites()):
-        personagem.rect.x -= personagem.vel_x
+    if any(personagem.rect.colliderect(obs.rect) for obs in grupo_estantes.sprites() + grupo_maze.sprites()):
+        personagem.rect.x -= personagem.vel_x  # desfaz movimento X
 
     personagem.rect.y += personagem.vel_y
-    if any(personagem.mask.overlap(e.mask, (e.rect.x - personagem.rect.x, e.rect.y - personagem.rect.y)) for e in grupo_estantes.sprites() + grupo_maze.sprites()):
-        personagem.rect.y -= personagem.vel_y
+    if any(personagem.rect.colliderect(obs.rect) for obs in grupo_estantes.sprites() + grupo_maze.sprites()):
+        personagem.rect.y -= personagem.vel_y  # desfaz movimento Y
 
-    # Limites da tela
+    # limite da tela
     personagem.rect.clamp_ip(pygame.Rect(0, 0, LARGURA, ALTURA))
 
     personagem.atualizar_sprite()
