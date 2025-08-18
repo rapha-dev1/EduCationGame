@@ -4,13 +4,13 @@ from sys import exit
 
 pygame.init()
 
-# CONFIGURAÇÕES INICIAIS
+# start configs
 LARGURA = 1280
 ALTURA = 720
 PRETO = (0, 0, 0)
 BRANCO = (255, 255, 255)
 
-# Caminhos de imagem
+# caminho de imagem
 BG = os.path.join('assets', 'imgs', 'background', 'bg.png')
 ESTANTES = {
     "vertical": os.path.join('assets', 'imgs', 'barreiras', 'estante-vertical.png'),
@@ -20,23 +20,23 @@ ESTANTES = {
     "lateral": os.path.join('assets', 'imgs', 'barreiras', 'estante-lateral.png')
 }
 
-# Caminho da raiz
+# caminho raiz
 CAMINHO_BASE = os.path.dirname(os.path.abspath(__file__))
 
-# Sprites do Edu
+# sprites-edu
 EDU_SPRITES = [
-    os.path.join('assets', 'imgs', 'sprites-edu', 'sprite-1-edu-front.png'),
-    os.path.join('assets', 'imgs', 'sprites-edu', 'sprite-2-edu-back.png'),
-    os.path.join('assets', 'imgs', 'sprites-edu', 'sprite-3-edu-left.png'),
-    os.path.join('assets', 'imgs', 'sprites-edu', 'sprite-10-edu-right-1.png'),
-    os.path.join('assets', 'imgs', 'sprites-edu', 'sprite-4-edu-front-1.png'),
-    os.path.join('assets', 'imgs', 'sprites-edu', 'sprite-5-edu-front-2.png'),
-    os.path.join('assets', 'imgs', 'sprites-edu', 'sprite-6-edu-back-1.png'),
-    os.path.join('assets', 'imgs', 'sprites-edu', 'sprite-7-edu-back-2.png'),
-    os.path.join('assets', 'imgs', 'sprites-edu', 'sprite-8-edu-left-1.png'),
-    os.path.join('assets', 'imgs', 'sprites-edu', 'sprite-9-edu-left-2.png'),
-    os.path.join('assets', 'imgs', 'sprites-edu', 'sprite-10-edu-right-1.png'),
-    os.path.join('assets', 'imgs', 'sprites-edu', 'sprite-11-edu-right-2.png')
+    os.path.join('assets','imgs', 'sprites-edu', 'sprite-1-edu-front.png'),     
+    os.path.join('assets','imgs', 'sprites-edu', 'sprite-2-edu-back.png'),      
+    os.path.join('assets','imgs', 'sprites-edu', 'sprite-3-edu-left.png'),      
+    os.path.join('assets','imgs', 'sprites-edu', 'sprite-10-edu-right-1.png'),  
+    os.path.join('assets','imgs', 'sprites-edu', 'sprite-4-edu-front-1.png'),   
+    os.path.join('assets','imgs', 'sprites-edu', 'sprite-5-edu-front-2.png'),   
+    os.path.join('assets','imgs', 'sprites-edu', 'sprite-6-edu-back-1.png'),    
+    os.path.join('assets','imgs', 'sprites-edu', 'sprite-7-edu-back-2.png'),    
+    os.path.join('assets','imgs', 'sprites-edu', 'sprite-8-edu-left-1.png'),    
+    os.path.join('assets','imgs', 'sprites-edu', 'sprite-9-edu-left-2.png'),    
+    os.path.join('assets','imgs', 'sprites-edu', 'sprite-10-edu-right-1.png'),  
+    os.path.join('assets','imgs', 'sprites-edu', 'sprite-11-edu-right-2.png')   
 ]
 
 TELA = pygame.display.set_mode((LARGURA, ALTURA))
@@ -47,7 +47,6 @@ class Edu(pygame.sprite.Sprite):
         super().__init__()
         self.velocidade_normal = 1
         self.velocidade_corrida = 5
-        self.velocidade = self.velocidade_normal
         self.vel_x = 0
         self.vel_y = 0
         self.contador_animacao = 0
@@ -55,29 +54,14 @@ class Edu(pygame.sprite.Sprite):
         self.direcao = "front"
 
         self.sprites = {
-            "front": [
-                pygame.image.load(os.path.join(CAMINHO_BASE, EDU_SPRITES[0])).convert_alpha(),
-                pygame.image.load(os.path.join(CAMINHO_BASE, EDU_SPRITES[4])).convert_alpha(),
-                pygame.image.load(os.path.join(CAMINHO_BASE, EDU_SPRITES[5])).convert_alpha()
-            ],
-            "back": [
-                pygame.image.load(os.path.join(CAMINHO_BASE, EDU_SPRITES[1])).convert_alpha(),
-                pygame.image.load(os.path.join(CAMINHO_BASE, EDU_SPRITES[6])).convert_alpha(),
-                pygame.image.load(os.path.join(CAMINHO_BASE, EDU_SPRITES[7])).convert_alpha()
-            ],
-            "left": [
-                pygame.image.load(os.path.join(CAMINHO_BASE, EDU_SPRITES[2])).convert_alpha(),
-                pygame.image.load(os.path.join(CAMINHO_BASE, EDU_SPRITES[8])).convert_alpha(),
-                pygame.image.load(os.path.join(CAMINHO_BASE, EDU_SPRITES[9])).convert_alpha()
-            ],
-            "right": [
-                pygame.image.load(os.path.join(CAMINHO_BASE, EDU_SPRITES[3])).convert_alpha(),
-                pygame.image.load(os.path.join(CAMINHO_BASE, EDU_SPRITES[10])).convert_alpha(),
-                pygame.image.load(os.path.join(CAMINHO_BASE, EDU_SPRITES[11])).convert_alpha()
-            ]
+            "front": [pygame.image.load(os.path.join(CAMINHO_BASE, EDU_SPRITES[i])).convert_alpha() for i in [0, 4, 5]],
+            "back": [pygame.image.load(os.path.join(CAMINHO_BASE, EDU_SPRITES[i])).convert_alpha() for i in [1, 6, 7]],
+            "left": [pygame.image.load(os.path.join(CAMINHO_BASE, EDU_SPRITES[i])).convert_alpha() for i in [2, 8, 9]],
+            "right": [pygame.image.load(os.path.join(CAMINHO_BASE, EDU_SPRITES[i])).convert_alpha() for i in [3, 10, 11]]
         }
 
-        self.image = pygame.transform.scale(self.sprites["front"][0], (64, 76))
+        self.tamanho = (30, 36)
+        self.image = pygame.transform.scale(self.sprites["front"][0], self.tamanho)
         self.rect = self.image.get_rect(center=(pos_x, pos_y))
         self.mask = pygame.mask.from_surface(self.image)
 
@@ -87,108 +71,175 @@ class Edu(pygame.sprite.Sprite):
             if self.contador_animacao >= 10:
                 self.contador_animacao = 0
                 self.indice_frame = (self.indice_frame + 1) % len(self.sprites[self.direcao])
-            sprite_atual = self.sprites[self.direcao][self.indice_frame]
-            self.image = pygame.transform.scale(sprite_atual, (64, 76))
+            self.image = pygame.transform.scale(self.sprites[self.direcao][self.indice_frame], self.tamanho)
         else:
-            self.image = pygame.transform.scale(self.sprites[self.direcao][0], (64, 76))
+            self.image = pygame.transform.scale(self.sprites[self.direcao][0], self.tamanho)
             self.indice_frame = 0
 
+    def atualizar_mascara(self):
         self.mask = pygame.mask.from_surface(self.image)
 
-# CLASSE PAREDE DA MAZE
-class Parede(pygame.sprite.Sprite):
-    def __init__(self, x, y, tamanho):
+class Estante(pygame.sprite.Sprite):
+    def __init__(self, tipo, pos_x, pos_y):
+        super().__init__()
+        imagem_original = pygame.image.load(os.path.join(CAMINHO_BASE, ESTANTES[tipo])).convert_alpha()
+
+        if tipo == "vertical":
+            self.image = pygame.transform.scale(imagem_original, (68, 126))
+        elif tipo == "retangulo":
+            self.image = pygame.transform.scale(imagem_original, (162, 126))
+        elif tipo == "retangulo_curto":
+            self.image = pygame.transform.scale(imagem_original, (135, 162))
+        elif tipo == "em_l":
+            self.image = pygame.transform.scale(imagem_original, (135, 173))
+        elif tipo == "lateral":
+            self.image = pygame.transform.scale(imagem_original, (68, 126))
+        else:
+            self.image = imagem_original
+
+        self.rect = self.image.get_rect(topleft=(pos_x, pos_y))
+        self.mask = pygame.mask.from_surface(self.image)
+
+class BlocoMaze(pygame.sprite.Sprite):
+    def __init__(self, pos_x, pos_y, tamanho=40):
         super().__init__()
         self.image = pygame.Surface((tamanho, tamanho))
-        self.image.fill(PRETO)
-        self.rect = self.image.get_rect(topleft=(x, y))
+        self.image.fill((139, 69, 19))
+        self.rect = self.image.get_rect(topleft=(pos_x, pos_y))
         self.mask = pygame.mask.from_surface(self.image)
 
-# Função para criar a maze com base numa matriz
+class Ponto(pygame.sprite.Sprite):
+    def __init__(self, pos_x, pos_y, tamanho=12):
+        super().__init__()
+        self.image = pygame.Surface((tamanho, tamanho), pygame.SRCALPHA)
+        pygame.draw.circle(self.image, (255, 255, 0), (tamanho//2, tamanho//2), tamanho//2)
+        self.rect = self.image.get_rect(center=(pos_x, pos_y))
+
+# grupos
+grupo_estantes = pygame.sprite.Group()
+grupo_maze = pygame.sprite.Group()
+grupo_edu = pygame.sprite.Group()
+grupo_pontos = pygame.sprite.Group()
+
+# estantes do topo
+grupo_estantes.add(Estante("retangulo", 60, 110))
+grupo_estantes.add(Estante("retangulo", 500, 110))
+grupo_estantes.add(Estante("retangulo", 750, 110))
+grupo_estantes.add(Estante("vertical", 1030, 110))
+
+# maze
 maze_layout = [
-    "111111111111",
-    "100000000001",
-    "101111110101",
-    "100100000001",
-    "111101111101",
-    "100000000001",
-    "111111111111",
+    "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "X     X           X           X           X           X       XX",
+    "X     X           X           X           X           X       XX",
+    "X     X    XXX    X     XXX   X    XXX    X    XXX    X   X   XX",
+    "X                 X           X           X           X       XX",
+    "X                 X           X           X           X       XX",
+    "X   XXXXXXX   XXXXX   XXXXX   X   XXXXX   X   XXXXX   XXXXX   XX",
+    "X   X                   X     X       X   X       X           XX",
+    "X   X                   X     X       X   X       X           XX",
+    "X   X      XX   XXXXX   X     XXXXX   X   XXXXX   X      XX   XX",
+    "X   X       X   XXXXX   X     XXXXX   X   XXXXX   X       X   XX",
+    "X   XXXXX   X   XXXXX   X   XXXXXXX   X   XXXXX   XXXXX   X   XX",
+    "X           X       X           X     X       X           X   XX",
+    "X           X       X           X     X       X           X   XX",
+    "X   XXXXX   XXXXX   XXXXX   XXXXX     XXXXX   XXXXX   XXXXX   XX",
+    "X       X       X       X       X     X               X       XX",
+    "X       X       X       X       X     X               X       XX",
+    "X   XXXXX   XXXXX   XXXXX   XXXXX     XXXXX   XXXXX   X   X   XX",
+    "X                   X                   X       X     X       XX",
+    "X                   X                   X       X     X       XX",
+    "X   XXXXXXXXXXXXX   XXXXXXXXX   XXXXXXXXX   XXXXXXXXXXXXX   XXXX",
+    "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
 ]
 
-TAMANHO_BLOCO = 48
-OFFSET_Y = 140
+tamanho_bloco = 20 
+offset_y = 290  # descer a maze
 
-grupo_paredes = pygame.sprite.Group()
-
+# criar maze
 for i, linha in enumerate(maze_layout):
-    for j, bloco in enumerate(linha):
-        if bloco == "1":
-            x = j * TAMANHO_BLOCO
-            y = i * TAMANHO_BLOCO + OFFSET_Y
-            grupo_paredes.add(Parede(x, y, TAMANHO_BLOCO))
+    for j, caractere in enumerate(linha):
+        x = j * tamanho_bloco
+        y = offset_y + i * tamanho_bloco
+        if caractere == "X":
+            grupo_maze.add(BlocoMaze(x, y, tamanho_bloco))
 
-# PERSONAGEM
-grupo_edu = pygame.sprite.Group()
+# função para gerar pontos maiores
+def gerar_pontos_maiores(grupo_pontos, maze_layout, tamanho_bloco, offset_y, tamanho_ponto=12, espacamento=4):
+    grupo_pontos.empty()  # limpa antes de gerar
+    for i, linha in enumerate(maze_layout):
+        for j, caractere in enumerate(linha):
+            if caractere == " " and j % espacamento == 0:
+                x = j * tamanho_bloco + tamanho_bloco // 2
+                y = offset_y + i * tamanho_bloco + tamanho_bloco // 2
+                grupo_pontos.add(Ponto(x, y, tamanho_ponto))
+
+# gerar pontos iniciais
+gerar_pontos_maiores(grupo_pontos, maze_layout, tamanho_bloco, offset_y, tamanho_ponto=12, espacamento=4)
+
+# personagem
 personagem = Edu(LARGURA // 2, ALTURA // 2)
 grupo_edu.add(personagem)
 
-# FUNDO
+# fundo
 background = pygame.image.load(os.path.join(CAMINHO_BASE, BG)).convert()
 
-# LOOP PRINCIPAL
-clock = pygame.time.Clock()
+# pontuação
+score = 0
+CAMINHO_BASE = os.path.dirname(os.path.abspath(__file__))  # já existe acima no seu código
+CAMINHO_FONTE = os.path.join(CAMINHO_BASE, 'assets', 'fonts', 'Daydream.ttf')
+fonte = pygame.font.Font(CAMINHO_FONTE, 28)
+
+# main loop
 while True:
-    clock.tick(60)
     teclas = pygame.key.get_pressed()
+    velocidade_base = personagem.velocidade_corrida if teclas[pygame.K_LSHIFT] or teclas[pygame.K_RSHIFT] else personagem.velocidade_normal
+    personagem.vel_x = personagem.vel_y = 0
 
-    if teclas[pygame.K_LSHIFT] or teclas[pygame.K_RSHIFT]:
-        velocidade_base = personagem.velocidade_corrida
-    else:
-        velocidade_base = personagem.velocidade_normal
-
-    personagem.vel_x = 0
-    personagem.vel_y = 0
-
-    if teclas[pygame.K_LEFT]:
-        personagem.vel_x = -velocidade_base
-        personagem.direcao = "left"
-    if teclas[pygame.K_RIGHT]:
-        personagem.vel_x = velocidade_base
-        personagem.direcao = "right"
-    if teclas[pygame.K_UP]:
-        personagem.vel_y = -velocidade_base
-        personagem.direcao = "back"
-    if teclas[pygame.K_DOWN]:
-        personagem.vel_y = velocidade_base
-        personagem.direcao = "front"
+    if teclas[pygame.K_LEFT]:  personagem.vel_x, personagem.direcao = -velocidade_base, "left"
+    if teclas[pygame.K_RIGHT]: personagem.vel_x, personagem.direcao = velocidade_base, "right"
+    if teclas[pygame.K_UP]:    personagem.vel_y, personagem.direcao = -velocidade_base, "back"
+    if teclas[pygame.K_DOWN]:  personagem.vel_y, personagem.direcao = velocidade_base, "front"
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
             exit()
 
-    # Movimento + colisão com maze
+    # movimento e colisão com deslizamento
     personagem.rect.x += personagem.vel_x
-    if pygame.sprite.spritecollide(personagem, grupo_paredes, False, pygame.sprite.collide_mask):
+    if any(personagem.rect.colliderect(obs.rect) for obs in grupo_estantes.sprites() + grupo_maze.sprites()):
         personagem.rect.x -= personagem.vel_x
 
     personagem.rect.y += personagem.vel_y
-    if pygame.sprite.spritecollide(personagem, grupo_paredes, False, pygame.sprite.collide_mask):
+    if any(personagem.rect.colliderect(obs.rect) for obs in grupo_estantes.sprites() + grupo_maze.sprites()):
         personagem.rect.y -= personagem.vel_y
 
-    # Impede que o Edu saia da tela
-    if personagem.rect.left < 0:
-        personagem.rect.left = 0
-    if personagem.rect.right > LARGURA:
-        personagem.rect.right = LARGURA
-    if personagem.rect.top < 0:
-        personagem.rect.top = 0
-    if personagem.rect.bottom > ALTURA:
-        personagem.rect.bottom = ALTURA
+    # limite da tela
+    personagem.rect.clamp_ip(pygame.Rect(0, 0, LARGURA, ALTURA))
+
+    # colisão com pontos
+    pontos_coletados = pygame.sprite.spritecollide(personagem, grupo_pontos, dokill=True)
+    score += len(pontos_coletados)
+
+    # regenerar pontos se todos coletados
+    if len(grupo_pontos) == 0:
+        gerar_pontos_maiores(grupo_pontos, maze_layout, tamanho_bloco, offset_y, tamanho_ponto=12, espacamento=4)
 
     personagem.atualizar_sprite()
+    personagem.atualizar_mascara()
 
+    # desenhar
     TELA.blit(background, (0, 0))
-    grupo_paredes.draw(TELA)
+    grupo_estantes.draw(TELA)
+    grupo_maze.draw(TELA)
+    grupo_pontos.draw(TELA)
     grupo_edu.draw(TELA)
+
+    # desenhar pontuação
+    texto_score = fonte.render(f"Score: {score}", True, BRANCO)
+    texto_sombra = fonte.render(f"Score: {score}", True, PRETO)
+    TELA.blit(texto_sombra, (25, 25))
+    TELA.blit(texto_score, (20, 20))
+
     pygame.display.flip()
